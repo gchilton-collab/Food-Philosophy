@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Food Philosophy — Calo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:       #2a5c45;
+    --green-dark:  #1e4433;
+    --green-light: #e8f2ec;
+    --green-mid:   #c8dfd2;
+    --cream:       #faf8f4;
+    --white:       #ffffff;
+    --text:        #1c2b22;
+    --text-mid:    #4a6356;
+    --text-muted:  #8aA496;
+    --border:      #dde8e2;
+    --border-light:#eef4f0;
+    --shadow:      rgba(42, 92, 69, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 56px;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+    border: 1.5px solid var(--green);
+  }
+  .btn-outline:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 72px 56px 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 5vw, 66px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-body {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 500px;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -1px;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Hero illustration — pure CSS food/nature composition */
+  .hero-visual {
+    position: relative;
+    height: 480px;
+    flex-shrink: 0;
+  }
+
+  .vis-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, var(--green-light) 0%, #d5eadb 100%);
+    border-radius: 28px;
+    overflow: hidden;
+  }
+
+  .vis-bg::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(42,92,69,0.12) 0%, transparent 70%);
+    top: -60px; right: -60px;
+  }
+
+  .vis-bg::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(42,92,69,0.08) 0%, transparent 70%);
+    bottom: -40px; left: -40px;
+  }
+
+  .vis-card {
+    position: absolute;
+    background: white;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 32px rgba(42,92,69,0.12), 0 2px 8px rgba(42,92,69,0.06);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .vis-card:nth-child(2) { width: 220px; top: 36px; left: 36px; animation-delay: 0s; }
+  .vis-card:nth-child(3) { width: 200px; bottom: 60px; right: 36px; animation-delay: -2s; }
+  .vis-card:nth-child(4) { width: 180px; bottom: 36px; left: 60px; animation-delay: -4s; }
+  .vis-card:nth-child(5) { width: 160px; top: 120px; right: 50px; animation-delay: -1s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-8px); }
+  }
+
+  .vis-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .vis-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .vis-title {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .vis-pill {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 6px;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker {
+    background: var(--green);
+    padding: 13px 0;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .ticker-item::after {
+    content: '·';
+    color: rgba(255,255,255,0.35);
+    font-size: 18px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ─── SHARED SECTION STYLES ─── */
+  .section {
+    padding: 88px 56px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: 88px 0;
+    max-width: 100%;
+  }
+
+  .section-center { text-align: center; }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  h2 em { font-style: italic; color: var(--green); }
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  p { color: var(--text-mid); font-weight: 300; line-height: 1.75; }
+
+  .lead {
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* ─── SEPARATOR ─── */
+  .sep {
+    height: 1px;
+    background: var(--border-light);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* ─── MISSION BAND ─── */
+  .mission {
+    background: var(--green);
+    padding: 80px 56px;
+    text-align: center;
+  }
+
+  .mission h2 {
+    color: white;
+    max-width: 620px;
+    margin: 0 auto 16px;
+    font-size: clamp(28px, 3.5vw, 44px);
+  }
+
+  .mission p {
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    margin: 0 auto 32px;
+    font-size: 17px;
+  }
+
+  .guidelines-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 36px;
+  }
+
+  .guideline-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 100px;
+  }
+
+  /* ─── PRINCIPLES ─── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 52px;
+  }
+
+  .principle {
+    background: white;
+    padding: 40px 34px;
+    transition: background 0.2s;
+  }
+
+  .principle:hover { background: var(--green-light); }
+
+  .principle-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .principle p { font-size: 14px; margin-top: 8px; }
+
+  /* ─── PLAN TABLE ─── */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-top: 48px;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+  }
+
+  thead th {
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 16px 24px;
+    text-align: left;
+  }
+
+  thead th:first-child {
+    background: #235038;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+  }
+
+  tbody td {
+    padding: 16px 24px;
+    font-size: 15px;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody td:first-child {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 14px;
+    background: #fafcfb;
+  }
+
+  tbody tr:nth-child(even) td { background: rgba(232,242,236,0.3); }
+  tbody tr:nth-child(even) td:first-child { background: #f4faf7; }
+
+  .range-pill {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 100px;
+  }
+
+  /* ─── TWO-COL LAYOUT ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* ─── INGREDIENT CARDS ─── */
+  .ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .ing-card {
+    background: white;
+    padding: 34px 30px;
+    transition: background 0.2s;
+  }
+
+  .ing-card:hover { background: var(--green-light); }
+
+  .ing-cat {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .ing-card h3 { font-size: 17px; margin-bottom: 8px; }
+  .ing-card p { font-size: 14px; }
+
+  /* ─── STANDARDS LIST ─── */
+  .standards {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .std-row {
+    background: white;
+    padding: 28px 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .std-row:hover { background: var(--green-light); }
+
+  .std-icon {
+    width: 44px; height: 44px;
+    background: var(--green-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .std-content h3 { font-size: 16px; margin-bottom: 4px; }
+  .std-content p { font-size: 14px; max-width: 640px; }
+
+  /* ─── TRANSPARENCY ─── */
+  .transparency {
+    background: var(--green-light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 88px 56px;
+  }
+
+  .trans-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .trans-quote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .trans-quote em { font-style: italic; color: var(--green); }
+
+  .trans-checks { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; }
+
+  .trans-check {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .check-mark {
+    width: 22px; height: 22px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .trans-check p { font-size: 14px; }
+  .trans-check strong { color: var(--text); font-weight: 600; }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    background: white;
+    padding: 88px 56px;
+    text-align: center;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .cta-band h2 { margin: 14px auto 16px; max-width: 480px; }
+  .cta-band p { max-width: 420px; margin: 0 auto 36px; font-size: 17px; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text);
+    padding: 40px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: white;
+  }
+
+  footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── FADE IN ─── */
+  .fade { opacity: 0; animation: fadeIn 0.7s ease forwards; }
+  .fade:nth-child(1) { animation-delay: 0.05s; }
+  .fade:nth-child(2) { animation-delay: 0.15s; }
+  .fade:nth-child(3) { animation-delay: 0.25s; }
+  .fade:nth-child(4) { animation-delay: 0.35s; }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links li:not(:last-child) { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 24px 56px; }
+    .hero-visual { display: none; }
+    .section { padding: 60px 24px; }
+    .mission { padding: 60px 24px; }
+    .transparency { padding: 60px 24px; }
+    .cta-band { padding: 60px 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .ingredients-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .trans-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://calo.app/en-bh" class="nav-logo">
+    <div class="nav-logo-mark">c</div>
+    <span class="nav-logo-text">calo</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Plans & Packages</a></li>
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#" class="btn">See plans</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-tag fade">Food Philosophy</div>
+    <h1 class="fade">How we think<br>about <em>food.</em></h1>
+    <p class="hero-body fade">You shouldn't need to be a nutrition expert to eat well. Our Food Philosophy is the framework behind every meal we create — transparent, evidence-based, and built around you.</p>
+    <div class="hero-actions fade">
+      <a href="#" class="btn">See our meal plans</a>
+      <a href="#" class="btn btn-outline">Download full philosophy</a>
+    </div>
+    <div class="hero-stats fade">
+      <div>
+        <span class="stat-num">280K+</span>
+        <span class="stat-label">Happy customers</span>
+      </div>
+      <div>
+        <span class="stat-num">18M+</span>
+        <span class="stat-label">Meals delivered</span>
+      </div>
+      <div>
+        <span class="stat-num">5</span>
+        <span class="stat-label">Markets</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="vis-bg"></div>
+    <div class="vis-card">
+      <span class="vis-icon">🌿</span>
+      <div class="vis-label">Our mission</div>
+      <div class="vis-title">Making healthy easy</div>
+      <span class="vis-pill">No compromise</span>
+    </div>
+    <div class="vis-card">
+      <span class="vis-icon">🔬</span>
+      <div class="vis-label">Our standard</div>
+      <div class="vis-title">Science first.<br>Flavour always.</div>
+    </div>
+    <div class="vis-card">
+      <span class="vis-icon">🌍</span>
+      <div class="vis-label">Our team</div>
+      <div class="vis-title">30+ nationalities</div>
+    </div>
+    <div class="vis-card">
+      <span class="vis-icon">📋</span>
+      <div class="vis-label">Certifications</div>
+      <div class="vis-title">HACCP · ISO 22000</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Whole Foods</span>
+    <span class="ticker-item">Evidence-Based</span>
+    <span class="ticker-item">No Artificial Colours</span>
+    <span class="ticker-item">Minimally Processed</span>
+    <span class="ticker-item">HACCP Certified</span>
+    <span class="ticker-item">ISO 22000</span>
+    <span class="ticker-item">Natural Sweeteners</span>
+    <span class="ticker-item">No Hydrogenated Oils</span>
+    <span class="ticker-item">No MSG</span>
+    <span class="ticker-item">In-House Nutritionists</span>
+    <span class="ticker-item">Whole Foods</span>
+    <span class="ticker-item">Evidence-Based</span>
+    <span class="ticker-item">No Artificial Colours</span>
+    <span class="ticker-item">Minimally Processed</span>
+    <span class="ticker-item">HACCP Certified</span>
+    <span class="ticker-item">ISO 22000</span>
+    <span class="ticker-item">Natural Sweeteners</span>
+    <span class="ticker-item">No Hydrogenated Oils</span>
+    <span class="ticker-item">No MSG</span>
+    <span class="ticker-item">In-House Nutritionists</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<div class="mission">
+  <div class="eyebrow" style="color:rgba(255,255,255,0.6);">Our mission</div>
+  <h2>Making healthy easy — no compromise necessary.</h2>
+  <p>We're passionate about creating meals that are both delicious and nutritious, honouring each dish's unique identity while keeping your health goals front and centre.</p>
+  <div class="guidelines-row">
+    <span class="guideline-pill">SACN Dietary Recommendations</span>
+    <span class="guideline-pill">Eatwell Guide</span>
+    <span class="guideline-pill">Bahrain Food Based Dietary Guidelines</span>
+    <span class="guideline-pill">WHO Healthy Diet Recommendations</span>
+    <span class="guideline-pill">BDA Resources</span>
+    <span class="guideline-pill">ISSN Position Stand</span>
+  </div>
+</div>
+
+<!-- WHY WE HAVE A PHILOSOPHY -->
+<div class="section reveal">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">Why it exists</div>
+      <h2>A shared standard,<br>across every market.</h2>
+    </div>
+    <div style="padding-top: 12px;">
+      <p class="lead" style="margin-bottom: 20px;">Our Food Philosophy exists to make our nutritional standards transparent, consistent, and easy to understand — for our customers and our teams alike. It's the foundation for every recipe, every ingredient decision, and every conversation about food.</p>
+      <p>It gives us one clear nutrition voice across the business — reducing ambiguity, strengthening alignment, and protecting the integrity of our nutritional approach as we scale.</p>
+    </div>
+  </div>
+
+  <div class="principles-grid" style="margin-top: 60px;">
+    <div class="principle reveal">
+      <span class="principle-num">01</span>
+      <h3>We rise above compromise</h3>
+      <p>When challenges arise — ingredient shortages, cost pressures — we don't cut corners. Quality is non-negotiable. We distinguish fixed standards from trade-offs and never sacrifice the former.</p>
+    </div>
+    <div class="principle reveal">
+      <span class="principle-num">02</span>
+      <h3>Shared standards over personal opinion</h3>
+      <p>We start with science. We balance science with customer preferences. Every food decision is grounded in the same evidence-based process, regardless of cultural background or personal taste.</p>
+    </div>
+    <div class="principle reveal">
+      <span class="principle-num">03</span>
+      <h3>Tradition and innovation</h3>
+      <p>Comforting classics like Machboos deserve their place at the table. Modern global flavours do too — as long as they serve our customers' wants and health goals.</p>
+    </div>
+    <div class="principle reveal">
+      <span class="principle-num">04</span>
+      <h3>Flexibility in dietary needs</h3>
+      <p>Everyone has different requirements — moral, religious, or fitness-led. We offer as many options as possible, adapting based on evidence and customer insight, not short-term trends.</p>
+    </div>
+    <div class="principle reveal">
+      <span class="principle-num">05</span>
+      <h3>Empowerment through education</h3>
+      <p>Knowledge is a key ingredient in long-term health. Our in-house nutritionists deliver talks, webinars, and workshops — because making healthy easy starts with understanding.</p>
+    </div>
+    <div class="principle reveal">
+      <span class="principle-num">06</span>
+      <h3>Always evolving</h3>
+      <p>This is not a static document. Evidence evolves, and our philosophy evolves with it — intentionally, and in step with the latest nutritional science.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- MEAL PLANS -->
+<div class="section reveal">
+  <div class="eyebrow">Meal design</div>
+  <h2>Built around your goals.<br><em>Backed by science.</em></h2>
+  <p class="lead">Every Calo customer receives a personalised daily calorie target, calculated using the Mifflin–St Jeor equation — based on your weight, height, age, activity level, and goal. Our meals are then designed to fit within these targets across five plan types.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nutrient</th>
+          <th>Balanced</th>
+          <th>Low Carb</th>
+          <th>Vegetarian</th>
+          <th>High Protein</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Protein</td>
+          <td><span class="range-pill">20–35%</span></td>
+          <td>25–30%</td>
+          <td>20–25%</td>
+          <td><span class="range-pill">40–45%</span></td>
+        </tr>
+        <tr>
+          <td>Carbohydrates</td>
+          <td>40–55%</td>
+          <td><span class="range-pill">15–25%</span></td>
+          <td>40–55%</td>
+          <td>30–35%</td>
+        </tr>
+        <tr>
+          <td>Total Fat</td>
+          <td>20–30%</td>
+          <td><span class="range-pill">35–45%</span></td>
+          <td>20–30%</td>
+          <td>20–25%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top: 18px; font-size: 14px; color: var(--text-muted);">All plans, except Chef Picks, are calibrated to your individual daily calorie needs. Beyond macronutrients, we set internal targets and upper limits for fibre, sodium, and sugar across all meals — designed to ensure no single meal creates an excessive contribution to any one nutrient, in line with internationally recognised daily intake recommendations.</p>
+</div>
+
+<div class="sep"></div>
+
+<!-- INGREDIENTS -->
+<div class="section reveal">
+  <div class="eyebrow">Ingredients</div>
+  <h2>Whole. Minimally processed.<br><em>Always intentional.</em></h2>
+  <p class="lead">We prioritise ingredients that retain their natural nutrients and are closest to their original form. Every additive is assessed against internal standards that are often stricter than regulatory requirements. Where an ingredient doesn't meet our guidelines, it is reformulated, replaced, or removed.</p>
+
+  <div class="ingredients-grid">
+    <div class="ing-card reveal">
+      <div class="ing-cat">Oils & Fats</div>
+      <h3>Natural culinary oils only</h3>
+      <p>We focus on extra virgin olive oil, avocado oil, sesame oil, and coconut oil. We limit heavily processed fats and avoid hydrogenated and partially hydrogenated oils.</p>
+    </div>
+    <div class="ing-card reveal">
+      <div class="ing-cat">Sweeteners</div>
+      <h3>Naturally derived, lower-GI</h3>
+      <p>Honey, maple syrup, date syrup, date paste, coconut sugar, and jaggery. We limit highly refined sugars in our own recipes and avoid synthetic sweeteners wherever possible.</p>
+    </div>
+    <div class="ing-card reveal">
+      <div class="ing-cat">Colours</div>
+      <h3>Nature-derived only</h3>
+      <p>Turmeric, paprika extract, spirulina, and beetroot. Synthetic dyes are not used in our meals.</p>
+    </div>
+    <div class="ing-cat reveal" style="background:white; padding: 34px 30px; transition: background 0.2s;">
+      <div class="ing-cat">Flavour</div>
+      <h3 style="font-family:'Fraunces',serif; font-size:17px; font-weight:600; color:var(--text); margin-bottom:8px;">Built from scratch, naturally</h3>
+      <p style="font-size:14px; color:var(--text-mid); font-weight:300; line-height:1.75;">Herbs, spices, citrus, garlic, vinegars, and fermented ingredients. We limit the use of concentrated or synthetic flavour additives — including MSG.</p>
+    </div>
+    <div class="ing-card reveal">
+      <div class="ing-cat">Preservatives</div>
+      <h3>Limited, functional, transparent</h3>
+      <p>We limit preservatives to those with a clear functional role and avoid synthetic options where natural alternatives exist.</p>
+    </div>
+    <div class="ing-card reveal">
+      <div class="ing-cat">Leavening</div>
+      <h3>Traditional methods first</h3>
+      <p>Yeast, sourdough starters, and baking soda with cream of tartar. We avoid highly processed or phosphate-based leavening agents.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSPARENCY -->
+<div class="transparency reveal">
+  <div class="trans-inner">
+    <div>
+      <div class="eyebrow">How we communicate</div>
+      <div class="trans-quote">How we talk about our ingredients is just as important as the standards themselves. We believe you deserve an <em>honest</em> picture — not marketing language.</div>
+      <p style="margin-top: 20px; max-width: 440px;">That means being accurate about what we prioritise and clear about where we set limits, rather than relying on broad claims we can't always stand behind.</p>
+    </div>
+    <div>
+      <div class="trans-checks">
+        <div class="trans-check">
+          <div class="check-mark">✓</div>
+          <p><strong>Accurate, not absolute.</strong> We describe what we prioritise and where we set limits — not blanket claims we can't consistently uphold.</p>
+        </div>
+        <div class="trans-check">
+          <div class="check-mark">✓</div>
+          <p><strong>No fear-based language.</strong> Many ingredients outside our guidelines are safe and legally approved. We've simply set a higher bar for ourselves.</p>
+        </div>
+        <div class="trans-check">
+          <div class="check-mark">✓</div>
+          <p><strong>No vague terms.</strong> We avoid "clean eating", "chemical-free", and "additive-free" — undefined phrases that mean different things to different people.</p>
+        </div>
+        <div class="trans-check">
+          <div class="check-mark">✓</div>
+          <p><strong>Long-term trust over short-term appeal.</strong> Consistent, honest communication across every market and every meal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW WE UPHOLD IT -->
+<div class="section reveal">
+  <div class="eyebrow">How we uphold it</div>
+  <h2>The processes behind<br>the promise.</h2>
+  <p class="lead">Our Food Philosophy is only as good as the systems that support it. Here's how we put it into practice every day.</p>
+
+  <div class="standards">
+    <div class="std-row reveal">
+      <div class="std-icon">🔬</div>
+      <div class="std-content">
+        <h3>Structured ingredient approval</h3>
+        <p>Every ingredient is reviewed by our Nutrition Team for nutritional compliance, tested in kitchen by our chefs, and signed off by our NPD team before use. Ingredients that don't meet our standards are reformulated, replaced, or removed — no exceptions.</p>
+      </div>
+    </div>
+    <div class="std-row reveal">
+      <div class="std-icon">📋</div>
+      <div class="std-content">
+        <h3>Monthly audits, every kitchen</h3>
+        <p>We carry out monthly ingredient compliance audits at each kitchen, alongside regular meal and component-level checks. Our kitchens hold HACCP and ISO 22000:2018 certifications, maintained through regular surveillance and recertification audits.</p>
+      </div>
+    </div>
+    <div class="std-row reveal">
+      <div class="std-icon">🧑‍🔬</div>
+      <div class="std-content">
+        <h3>In-house nutrition expertise</h3>
+        <p>Our in-house nutritionists lead ingredient decisions, conduct ongoing research, and participate in continued professional development — staying at the forefront of nutrition science so our philosophy evolves with the evidence.</p>
+      </div>
+    </div>
+    <div class="std-row reveal">
+      <div class="std-icon">💬</div>
+      <div class="std-content">
+        <h3>Customer feedback drives improvement</h3>
+        <p>We track how customers feel about meals through our Food Happiness Score and use that data — alongside nutritional analysis — to continuously improve. Our approach is not static: we listen, learn, and adapt.</p>
+      </div>
+    </div>
+    <div class="std-row reveal">
+      <div class="std-icon">📅</div>
+      <div class="std-content">
+        <h3>Annual philosophy reviews</h3>
+        <p>We hold annual reviews of our Food Philosophy, assessing against the latest scientific literature and customer insights. When the evidence warrants an update, we make it — in a structured, intentional way.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band reveal">
+  <div class="eyebrow">Start eating well</div>
+  <h2>Healthy eating, finally made easy.</h2>
+  <p>Every meal is designed with care, built around your goals, and backed by a philosophy you can trust.</p>
+  <div class="cta-actions">
+    <a href="#" class="btn">See our meal plans</a>
+    <a href="#" class="btn btn-outline">Download the full philosophy</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">calo</div>
+  <p>© 2025 Calo. All rights reserved.</p>
+  <p>calo.app</p>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 50);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
